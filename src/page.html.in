@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA · 汽车生成器</title>
+<link rel="icon" href="data:,">
+<style>/* STYLE */</style>
+</head>
+<body data-light="studio">
+<header>
+  <div class="brand"><svg viewBox="0 0 46 30" width="42" aria-hidden="true"><path d="M13 2h32l-4 8H9zm-5 10h26l-4 8H4zM3 22h12l-3 6H0z" fill="currentColor"/></svg>FORMA</div>
+  <nav aria-label="展示模式">
+    <a id="lotMode" href="#100">百车路口</a>
+    <a id="studioMode" href="#studio">单车展厅</a>
+  </nav>
+  <div id="lights" class="group" aria-label="展厅光照" role="group">
+    <button data-mode="studio" aria-pressed="true"><i data-icon="studio"></i>暗棚</button>
+    <button data-mode="day" aria-pressed="false"><i data-icon="sun"></i>亮棚</button>
+    <button data-mode="dusk" aria-pressed="false"><i data-icon="dusk"></i>黄昏</button>
+    <button data-mode="night" aria-pressed="false"><i data-icon="moon"></i>夜景</button>
+  </div>
+  <button class="icon" id="expand" aria-label="全屏" title="全屏"><i data-icon="expand"></i></button>
+</header>
+<main>
+  <canvas id="view" aria-label="三维车辆预览，拖动旋转，滚轮或双指缩放"></canvas>
+  <button id="exitView" class="icon" title="显示界面 (H)" aria-label="显示界面"><i data-icon="close"></i></button>
+  <div id="junctionBar">
+    <div class="phase">
+      <span id="ew">东西 <b id="ewText"></b></span>
+      <span id="ns">南北 <b id="nsText"></b></span>
+      <span id="flow">通过 <b id="through">0</b> 辆次</span>
+    </div>
+    <div class="trafficTools">
+      <button id="play" disabled aria-pressed="true"><span id="playLabel">暂停</span></button>
+      <button id="detail" aria-pressed="false">路口特写</button>
+    </div>
+  </div>
+  <section id="cameraPanel" aria-label="镜头与细节">
+    <label for="altitude">镜头高度</label>
+    <input id="altitude" type="range" min="6" max="180" step="1" value="90">
+    <output id="metres" for="altitude">90 m</output>
+    <div id="levels" title="高、中、低精度车数和通过视锥检测的车数">
+      <span>入镜 <b id="inView">0</b></span>
+      <span>高 <b id="lod0">0</b></span>
+      <span>中 <b id="lod1">0</b></span>
+      <span>低 <b id="lod2">0</b></span>
+    </div>
+  </section>
+  <div id="loading" role="status">正在组装车辆…</div>
+  <section class="title">
+    <div class="make"><span id="make"></span><span class="references">GT7 对照图 <a id="reference" target="_blank" rel="noopener noreferrer" aria-label="GT7 前侧对照图">前 ↗</a><a id="rearRef" target="_blank" rel="noopener noreferrer" aria-label="GT7 后侧对照图">后 ↗</a></span></div>
+    <h1 id="name"></h1>
+    <div id="specs"></div>
+  </section>
+  <div class="viewTools">
+    <button id="focusView" class="icon" title="隐藏界面 (H)" aria-label="隐藏界面"><i data-icon="hide"></i></button>
+    <button id="spin" aria-label="自动旋转" title="自动旋转" aria-pressed="false" class="icon"><i data-icon="spin"></i></button>
+    <button id="home" aria-label="恢复视角" title="恢复视角 · 数字键 1–8 切换环车机位" class="icon"><i data-icon="home"></i></button>
+  </div>
+  <div class="controls">
+    <div id="colors" role="group" aria-label="车漆颜色"></div>
+    <div class="hint"><i data-icon="mouse"></i>拖动旋转 · 滚轮缩放</div>
+    <button id="edit" aria-expanded="false" aria-controls="settings"><i data-icon="settings"></i>调整造型</button>
+  </div>
+  <section id="settings" hidden>
+    <div class="row"><strong>调整造型</strong><button class="icon" aria-label="关闭" id="close"><i data-icon="close"></i></button></div>
+    <div id="sliders"></div>
+    <div id="options"></div>
+    <div class="row"><label><input id="stripe" type="checkbox"> 车身拉花</label><button id="factory" hidden>原厂参数</button><button id="restore">还原这辆车</button></div>
+  </section>
+</main>
+<footer>
+  <div class="row">
+    <h2>车库 <span id="count"></span></h2>
+    <div class="select"><select id="family" aria-label="生成风格"><option value="stock">原厂车库</option></select><i data-icon="down"></i></div>
+    <button id="shuffle"><i data-icon="shuffle"></i>换一批</button>
+  </div>
+  <div id="fleet" role="group" aria-label="选择车辆"></div>
+</footer>
+<section id="lotBar" aria-label="百车性能测试">
+  <div id="lotStats" data-ready="false">
+    <div><strong id="totalCars">—</strong><span>辆车 · 7 款车型</span></div>
+    <div><strong id="fps">—</strong><span id="fpsLabel">FPS</span></div>
+    <div><strong id="frameTime">—</strong><span>帧间隔 · ms</span></div>
+    <div><strong id="tris">—</strong><span>三角形 · 万</span></div>
+    <div><strong id="draws">—</strong><span>绘制调用</span></div>
+    <div><strong id="resolution">—</strong><span>渲染分辨率</span></div>
+  </div>
+  <div id="lotTools">
+    <button id="lotHome" class="icon" aria-label="查看全部车辆" title="查看全部车辆"><i data-icon="home"></i></button>
+    <button id="regenerate"><i data-icon="shuffle"></i>换一批</button>
+    <div class="select"><select id="quality" aria-label="模型精度">
+      <option value="auto">自动 LOD</option>
+      <option value="full">全精度</option><option value="medium">中精度</option><option value="balanced">低精度</option>
+    </select><i data-icon="down"></i></div>
+    <button id="stress" aria-pressed="false" disabled title="从相同的车流状态压测 60 秒，可提前停止"><span>开始压测</span></button>
+  </div>
+</section>
+<script>/* BUNDLE */</script>
+</body>
+</html>

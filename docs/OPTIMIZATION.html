@@ -1,0 +1,273 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>百车路口的性能与资源预算</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f3;color:#202222;font:16px/1.85 system-ui,'Microsoft YaHei',sans-serif}
+a{color:#07605f;text-underline-offset:4px;text-decoration-color:#9ebbb8}a:hover{color:#aa2825}header{background:#171b1d;color:white}
+nav,main{max-width:1120px;margin:auto;padding:0 40px}nav{height:64px;display:flex;align-items:center;gap:28px;font-size:14px}nav b{letter-spacing:.2em;font:italic 900 20px Arial;letter-spacing:.17em;margin-right:auto}
+nav a{color:#d2d4d4;text-decoration:none}nav a[aria-current]{color:#fff;border-bottom:2px solid #ff6958}nav a:hover{color:white}
+main{padding-top:48px;padding-bottom:72px}h1,h2,h3{line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,46px);margin:0 0 10px}h2{font-size:28px;padding-top:32px;border-top:1px solid #c9ccca;margin:56px 0 18px}
+h3{font-size:23px;margin-top:38px}p,ul,ol{margin:15px 0}li{margin:10px 0}ul,ol{padding-left:1.5em}
+h1+p{font-size:14px;color:#76807f;margin-bottom:26px}
+img{max-width:100%;height:auto;display:block}p>img{width:100%;margin:22px 0}
+.scroll{overflow:auto;margin:22px 0}
+table{background:white;border-collapse:collapse;width:100%;font-size:14px;line-height:1.62;font-variant-numeric:tabular-nums;min-width:700px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d9ddda;padding:12px 14px}th{background:#232c30;color:#fff;font-weight:550}tbody tr:nth-child(even){background:#eef0ef}
+td:first-child{font-weight:600;min-width:108px}td:has(img){padding:2px}td img{width:100%}
+table:has(img){min-width:0;table-layout:fixed}table:has(img) th,table:has(img) td:first-child{min-width:0}
+table:has([src*="lamp-"]) :is(th,td):first-child{width:90px}
+code,pre{font:14px/1.65 Consolas,monospace}code{background:#e4e9e7;padding:2px 5px;overflow-wrap:anywhere}pre{background:#232c30;color:white;padding:20px;overflow:auto}pre code{background:none;padding:0}
+.measure{background:#192125;color:white;margin:20px 0;padding:14px 16px 16px}
+.measure label{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px}
+.measure input{accent-color:#f88153;width:18px;height:18px}
+.measure small{color:#d5dedf;font-size:13px;display:block;margin-top:10px;line-height:1.65}
+.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure svg{display:block;width:100%}
+.measure svg image{width:960px;height:660px}
+.measure figcaption{padding:0 0 6px;font-size:14px}.measure figure{margin:0}
+.measure:has(input:not(:checked)) g{display:none}
+@media(max-width:660px){.measure-grid{grid-template-columns:auto}}
+@media print{.measure{background:white;color:black}.measure small{color:#333}}
+.compare{max-width:780px;margin:24px auto;background:#191d20;color:#fff}
+.frame{position:relative;--reveal:50%;isolation:isolate}
+.frame img{width:100%}.prev{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.frame:after{position:absolute;content:'';top:0;bottom:0;width:2px;background:white;left:var(--reveal);box-shadow:0 0 4px #111}
+.frame span{position:absolute;top:10px;background:#12171ccc;font-size:13px;padding:3px 10px;color:white}
+.l{left:10px}.r{right:10px}
+.compare label{display:flex;padding:13px 18px;align-items:center;gap:16px;font-size:14px}.compare input{flex:1;min-width:30px;accent-color:#ff7867;cursor:ew-resize}
+.tools{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0} .tools a{background:#982e23;color:white;padding:8px 15px;text-decoration:none;font-size:14px;font-weight:600}
+.tools a+a{background:#223235}footer{border-top:1px solid #ced1d0;padding-top:20px;margin-top:42px}
+@media(max-width:700px){nav,main{padding-left:17px;padding-right:17px}nav{gap:15px;height:53px}nav b{font-size:16px}main{padding-top:30px}h2{font-size:23px}h3{font-size:20px}body{font-size:15px}table:has(img){font-size:12px}th,td{padding:7px}table:has([src*="lamp-"]) :is(th,td):first-child{width:54px}}
+@media print{header,.tools,.compare,footer{display:none}body{background:white;font-size:10pt}main{padding:0}table{min-width:0;font-size:8pt}td,th{padding:5px}th{color:#222;background:#eee}tr,img{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}}
+</style></head><body id="top"><header><nav><b>FORMA</b><a href="ART.html">美术制作</a><a aria-current="page" href="OPTIMIZATION.html">性能优化</a></nav></header><main><h1>百车路口的性能与资源预算</h1>
+<p><a href="../README.md">项目说明</a> · <a href="ART.html">车辆美术与细节</a> · <a href="data/current.json">本轮实测</a> · <a href="data/baseline.json">调整前基线</a></p>
+<p><strong>2026 年 12 月 15 日，车型细节调整后复测。</strong> 在 92 米全景里，同一批 100 辆车全部入镜。与固定全精度相比，自动分档的每帧三角形提交量减少 <strong>93.5%</strong>。GPU 每帧耗时中位数从 <strong>8.819 ms</strong> 变为 <strong>6.352 ms</strong>，减少 <strong>28.0%</strong>。全精度与自动档的帧率分别为 59.98 和 59.95 FPS，受浏览器调度和刷新率约束。</p>
+<p><img alt="百车路口全景，四个方向的车流共享同一组信号灯时序" src="assets/junction-current.jpg" /></p>
+<div class="tools"><a href="../index.html#100">打开百车路口 ↗</a><a href="data/current.json">查看复测数据 ↗</a></div><h2>同一批车，四个视角与精度组合</h2>
+<p>Chrome 158.0.8127.109 离线打开单文件页面，WebGL 2 渲染器为 <code>ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)</code>。浏览器视口为 1920 × 1080，<strong>实际绘图缓冲为 2160 × 1021</strong>。每组从相同车流状态起步，预热 1.2 秒后采样约 28 秒。每个组合测一轮。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模式、镜头高度</th>
+<th style="text-align: right;">入镜</th>
+<th style="text-align: right;">全部车辆高 / 中 / 低</th>
+<th style="text-align: right;">三角形 / 帧</th>
+<th style="text-align: right;">调用 / 帧</th>
+<th style="text-align: right;">GPU 中位 / P95（ms）</th>
+<th style="text-align: right;">FPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动 92 m</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0 / 0 / 100</td>
+<td style="text-align: right;">1,641,200</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">6.352 / 7.784</td>
+<td style="text-align: right;">59.95</td>
+</tr>
+<tr>
+<td>固定全精度 92 m</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100 / 0 / 0</td>
+<td style="text-align: right;">25,350,738</td>
+<td style="text-align: right;">235</td>
+<td style="text-align: right;">8.819 / 9.905</td>
+<td style="text-align: right;">59.98</td>
+</tr>
+<tr>
+<td>自动 42 m</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">0 / 56 / 44</td>
+<td style="text-align: right;">3,791,348</td>
+<td style="text-align: right;">409</td>
+<td style="text-align: right;">6.213 / 7.812</td>
+<td style="text-align: right;">59.95</td>
+</tr>
+<tr>
+<td>自动 6 m</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">50 / 50 / 0</td>
+<td style="text-align: right;">6,570,472</td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">6.792 / 9.052</td>
+<td style="text-align: right;">59.95</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>只用前两行比较精度开销。</strong> 镜头下降时，视野、入镜车辆和精度组合同时变化。中近景可能需要同时绘制多档模型，批次也可能比全景多。6 米这一轮每帧提交 4,122,404 至 9,725,570 个三角形，单张截图无法代表整轮。</p>
+<ul>
+<li><strong>几何与调用</strong>取每帧中位数。测试拦截 WebGL 2 的四类普通及实例化绘制，按实例数展开三角形，包含整个场景。被遮挡的几何也可能已提交。入镜与分档数取停测时快照，三档合计覆盖 100 辆模拟车辆。四轮停测时累计通过 110 至 111 辆次，包含预热和重复通过。</li>
+<li><strong>帧率</strong>用采样期间实际向默认帧缓冲绘制的动画回调时间戳数除以经过秒数。同一时间戳计一帧。四组帧间隔中位数为 16.70 ms，P95 为 16.80 ms。不能由此推算峰值帧率。</li>
+<li><strong>GPU 时间</strong>来自计时查询。出现时钟中断时舍弃该组 GPU 时间。P95 表示 95% 的样本耗时不超过该值。四组均取得有效 GPU 计时。每个有效组有 1,679 至 1,680 个有效样本。92 米自动和全精度两档的整卡平均功耗分别为 50.4 W、108.5 W，平均频率分别为 1,312.7 MHz、1,923.7 MHz。每档 54 个设备样本，其他程序和动态调频也会影响读数。</li>
+</ul>
+<h2>哪些细节值得保留</h2>
+<p><a href="../src/lot.js">自动分档</a>按透视相机到每辆车中心点（离地 1 米）的空间距离选择 LOD。滑杆只控制相机高度，同一画面可以同时出现多档。靠近时距离小于 80 米进中档，小于 30 米进高档。远离时到 34 米才离开高档，到 88 米才离开中档，减少车辆在临界位置反复换档。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>车型</th>
+<th style="text-align: right;">LOD 0 高</th>
+<th style="text-align: right;">LOD 1 中</th>
+<th style="text-align: right;">LOD 2 低</th>
+<th style="text-align: right;">开启拉花额外增加（高 / 中 / 低）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GR Supra RZ</td>
+<td style="text-align: right;">309,940</td>
+<td style="text-align: right;">126,588</td>
+<td style="text-align: right;">20,712</td>
+<td style="text-align: right;">928 / 300 / 156</td>
+</tr>
+<tr>
+<td>911 Turbo S</td>
+<td style="text-align: right;">315,836</td>
+<td style="text-align: right;">126,200</td>
+<td style="text-align: right;">20,350</td>
+<td style="text-align: right;">928 / 300 / 156</td>
+</tr>
+<tr>
+<td>240 SE Estate</td>
+<td style="text-align: right;">194,068</td>
+<td style="text-align: right;">70,412</td>
+<td style="text-align: right;">13,448</td>
+<td style="text-align: right;">864 / 304 / 192</td>
+</tr>
+<tr>
+<td>Golf VII GTI</td>
+<td style="text-align: right;">187,048</td>
+<td style="text-align: right;">70,566</td>
+<td style="text-align: right;">12,880</td>
+<td style="text-align: right;">864 / 304 / 192</td>
+</tr>
+<tr>
+<td>F-150 SVT Raptor</td>
+<td style="text-align: right;">224,604</td>
+<td style="text-align: right;">84,014</td>
+<td style="text-align: right;">12,498</td>
+<td style="text-align: right;">1,552 / 424 / 212</td>
+</tr>
+<tr>
+<td>Lancer Evo IX MR</td>
+<td style="text-align: right;">281,302</td>
+<td style="text-align: right;">87,744</td>
+<td style="text-align: right;">15,732</td>
+<td style="text-align: right;">1,504 / 516 / 264</td>
+</tr>
+<tr>
+<td>Jimny Sierra JC</td>
+<td style="text-align: right;">232,822</td>
+<td style="text-align: right;">73,140</td>
+<td style="text-align: right;">12,568</td>
+<td style="text-align: right;">1,552 / 424 / 212</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中前三列是单车基础网格三角形数。对 <a href="../src/instances.js">buildModel(type, level)</a> 的每个子网格取索引数或无索引顶点数除以 3，按网格计算一次，单列 <code>Stripe</code>，不乘实例容量。</p>
+<ul>
+<li><strong>高档</strong>沿用展厅完整几何，近看能分辨轮辐倒角、灯组和座舱细件。<strong>中档</strong>复用展厅预览网格，减少曲面采样，保留车窗透视和主要外饰。</li>
+<li><strong>低档</strong>从预览网格继续<a href="../src/simplify.js">简化</a>。较大的规则曲面保留边界顶点和原法线，轮拱突变处额外保留相邻截面，降低板件开缝和高光跳变的风险。轮胎旋转截面降到 16 段，轮辐优先留朝外的面。车窗改为深色不透明，省去座椅、细管线等远景难以辨认的细节。</li>
+</ul>
+<p><strong>用 92 米全景核账。</strong> 首批固定种子为 1，29 辆带拉花。透明双面额外绘制只统计需要分正反两次提交的材质。另有路口环境 39,682、信号灯 28,768、接触阴影 200 个三角形。下表合计与浏览器的两条全景记录一致。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>每帧提交</th>
+<th style="text-align: right;">车辆基础</th>
+<th style="text-align: right;">拉花</th>
+<th style="text-align: right;">透明双面额外绘制</th>
+<th style="text-align: right;">路口、灯与阴影</th>
+<th style="text-align: right;">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动全景</td>
+<td style="text-align: right;">1,555,694</td>
+<td style="text-align: right;">5,824</td>
+<td style="text-align: right;">11,032</td>
+<td style="text-align: right;">68,650</td>
+<td style="text-align: right;">1,641,200</td>
+</tr>
+<tr>
+<td>全精度全景</td>
+<td style="text-align: right;">25,064,456</td>
+<td style="text-align: right;">35,632</td>
+<td style="text-align: right;">182,000</td>
+<td style="text-align: right;">68,650</td>
+<td style="text-align: right;">25,350,738</td>
+</tr>
+</tbody>
+</table></div>
+<h2>与调整前的基线逐项比较</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>几何或资源</th>
+<th style="text-align: right;">改车前</th>
+<th style="text-align: right;">改车后</th>
+<th style="text-align: right;">变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>911 高 / 中 / 低档</td>
+<td style="text-align: right;">337,516 / 119,712 / 21,084</td>
+<td style="text-align: right;">315,836 / 126,200 / 20,350</td>
+<td style="text-align: right;">−21,680 / +6,488 / −734</td>
+</tr>
+<tr>
+<td>Supra 高 / 中 / 低档</td>
+<td style="text-align: right;">312,412 / 118,152 / 19,780</td>
+<td style="text-align: right;">309,940 / 126,588 / 20,712</td>
+<td style="text-align: right;">−2,472 / +8,436 / +932</td>
+</tr>
+<tr>
+<td>92 米自动档整帧</td>
+<td style="text-align: right;">1,645,070</td>
+<td style="text-align: right;">1,641,200</td>
+<td style="text-align: right;">−3,870</td>
+</tr>
+<tr>
+<td>92 米全精度整帧</td>
+<td style="text-align: right;">25,794,618</td>
+<td style="text-align: right;">25,350,738</td>
+<td style="text-align: right;">−443,880</td>
+</tr>
+<tr>
+<td>单文件 HTML（字节）</td>
+<td style="text-align: right;">356,345</td>
+<td style="text-align: right;">366,751</td>
+<td style="text-align: right;">+10,406</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>911 两只前灯</strong>从灯口翻边到透明灯罩合计高、中、低档各 17,372 / 3,148 / 1,236 个三角形。灯组已包含在上述单车基础网格中。高档保留反射杯折边和上部光学单元，远处保留外圈和四点发光面。左右灯罩共用一种透明材质，启用单次绘制。近景取舍可以看<a href="ART.html#lamp">大灯前后对照</a>。</p>
+<p>下列变化按整批车计算。轮组、后视镜和车身细节都计入车辆基础网格，透明材质的第二次绘制单列。</p>
+<ul>
+<li><strong>92 米自动档</strong>的车辆基础三角形增加 2,970 个，透明双面额外提交减少 6,840 个，拉花不变，场景其余部分不变，整帧净减 3,870 个三角形，绘制调用增加 2 次。</li>
+<li><strong>92 米全精度档</strong>的车辆基础三角形减少 362,280 个，透明双面额外提交减少 81,600 个，拉花不变，场景其余部分不变，整帧净减 443,880 个三角形，绘制调用增加 2 次。</li>
+</ul>
+<p>92 米全景下，自动档 GPU 中位数从 7.134 变为 6.352 ms，全精度档 GPU 中位数从 11.149 变为 8.819 ms。两轮自动档的整卡平均频率分别为 927.6 和 1,312.7 MHz。两次测试之间同时调整了多处几何和透明材质的绘制方式，显卡频率与系统负载也会影响耗时。要量出某一项的代价，应在同一版本只切换该项，交替重复测试。</p>
+<h2>如何省下绘制和存储</h2>
+<ol>
+<li><strong>按车型共享几何。</strong> 进入路口时分帧生成七款车的三档网格，缓存 21 组。每组按车身、前轴、后轴和材质合并零件，卡钳留在车身上。每款车最多 15 个实例，车漆、车顶色和拉花按实例设置。车轮按行程旋转，镜头移动时重排实例，不重建曲面。代价是进入场景时需要等待并持有三档缓冲，离开时统一释放。</li>
+<li><strong>先判断入镜，再写实例。</strong> 对每辆车用半径为半车长加 1.45 米的包围球做视锥检查，给后视镜和阴影留余量。视野外只继续模拟，跳过车辆和接触阴影提交。被遮挡但仍在视锥中的车可能继续提交。车流更新复用变换矩阵，分档和可见性稳定时跳过重复写色。</li>
+<li><strong>减少额外渲染。</strong> <a href="../src/intersection.js">路口</a>用着色器画路面标线，车辆共享接触阴影平面。<a href="../src/signals.js">信号灯</a>把灯架、灯面与辉光合为三批。车漆复用程序生成的环境反射，路口省去展厅暗棚的镜像渲染。暂停后按需刷新，四组在稳定后各观察约 1.10 至 1.11 秒，每组记录到 0 次 WebGL 绘制。移动镜头仍会刷新。</li>
+<li><strong>单文件离线运行。</strong> <a href="../src/pack.js">位流</a>共 379 字节，包含七款预设 63 字节、37 色调色板 112 字节和轮组轮廓 204 字节。车身函数和着色器另计。<a href="../build.mjs">构建脚本</a>将 860,291 字节的精简脚本用 gzip 压到 246,661 字节，再编码成 328,884 字节的 Base64 文本。加上内嵌字体、样式、许可等，本轮整个 HTML 为 <strong>366,751 字节</strong>。运行时生成的网格和反射纹理仍占用内存与显存。</li>
+</ol>
+<h2>复现与下一轮判断</h2>
+<p>在项目根目录使用 Node.js 22、npm 和已安装的 Chrome。首次安装依赖需要访问包源或已有缓存，浏览器测试离线执行。</p>
+<pre><code class="language-sh">npm ci
+npm test
+npm run test:browser
+npm run test:performance
+node tests/geometry.mjs
+</code></pre>
+<p>两个浏览器命令都会重新构建页面。<a href="../tests/lod.mjs">LOD 检查</a>暂停车流，在 180、45、6、180 米往返，确认三档总数、近处增面和恢复通车。<a href="../tests/performance.mjs">性能测试</a>另跑上表四组，输出到 <code>output/playwright/performance.json</code>，会覆盖上次记录。需要整卡数据时先在 PowerShell 执行 <code>$env:LOT_GPU='nvidia'</code>，并确认 <code>nvidia-smi</code> 的 0 号设备对应渲染显卡。网页按钮默认运行 60 秒，脚本使用独立的 28 秒采样窗。</p>
+<p><a href="../tests/geometry.mjs">几何统计脚本</a>从当前源码生成每款车三档的基础面数和拉花增量，读取已构建网页的字节数及哈希。全景统计只含车辆，核对整帧需要再加上表的 68,650 个环境三角形。脚本输出到终端，不覆盖已归档结果。</p>
+<p><a href="data/current.json">本轮 JSON</a>和<a href="data/baseline.json">历史 JSON</a>保留原始统计，去掉本机路径、测前界面文本和逐批明细，另列单车几何及全景复算。历史文件中的 HTML 哈希取自改车前的归档时刻，原测试没有在采样时记录页面哈希。上述命令测的是当前代码。</p>
+<p>尚未测量手机、集成显卡、首次生成耗时、峰值显存和 CPU 各阶段耗时。下一轮建议每次只改一项，保持设备、分辨率和首批车流一致，交替测试 92 米自动和全精度至少三轮，分别记录中位数、P95 和时钟频率，再看 42 米和 6 米。若远景三角形上涨，先查新增零件是否绕过低档简化。若三角形稳定而调用上涨，查新增材质和分批。若两者稳定而 GPU P95 上涨，再对照显卡频率、透明层和像素开销。最后用近远截图复核轮拱、灯具、轮辐和车漆高光，避免以损失车型辨识度换取面数下降。</p>
+<footer><a href="#top">返回顶部 ↑</a>　<a href="OPTIMIZATION.md">Markdown 源文档</a></footer></main></body></html>

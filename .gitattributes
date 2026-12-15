@@ -1,0 +1,8 @@
+* text=auto
+
+# Keep the standalone build byte-identical to the archived benchmark.
+/index.html -text -diff
+/src/page.html.in text eol=crlf
+/src/OFL.txt text eol=lf
+*.jpg binary
+*.woff2 binary

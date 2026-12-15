@@ -1,0 +1,470 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORMA 车辆美术制作与验收</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f3;color:#202222;font:16px/1.85 system-ui,'Microsoft YaHei',sans-serif}
+a{color:#07605f;text-underline-offset:4px;text-decoration-color:#9ebbb8}a:hover{color:#aa2825}header{background:#171b1d;color:white}
+nav,main{max-width:1120px;margin:auto;padding:0 40px}nav{height:64px;display:flex;align-items:center;gap:28px;font-size:14px}nav b{letter-spacing:.2em;font:italic 900 20px Arial;letter-spacing:.17em;margin-right:auto}
+nav a{color:#d2d4d4;text-decoration:none}nav a[aria-current]{color:#fff;border-bottom:2px solid #ff6958}nav a:hover{color:white}
+main{padding-top:48px;padding-bottom:72px}h1,h2,h3{line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,46px);margin:0 0 10px}h2{font-size:28px;padding-top:32px;border-top:1px solid #c9ccca;margin:56px 0 18px}
+h3{font-size:23px;margin-top:38px}p,ul,ol{margin:15px 0}li{margin:10px 0}ul,ol{padding-left:1.5em}
+h1+p{font-size:14px;color:#76807f;margin-bottom:26px}
+img{max-width:100%;height:auto;display:block}p>img{width:100%;margin:22px 0}
+.scroll{overflow:auto;margin:22px 0}
+table{background:white;border-collapse:collapse;width:100%;font-size:14px;line-height:1.62;font-variant-numeric:tabular-nums;min-width:700px}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d9ddda;padding:12px 14px}th{background:#232c30;color:#fff;font-weight:550}tbody tr:nth-child(even){background:#eef0ef}
+td:first-child{font-weight:600;min-width:108px}td:has(img){padding:2px}td img{width:100%}
+table:has(img){min-width:0;table-layout:fixed}table:has(img) th,table:has(img) td:first-child{min-width:0}
+table:has([src*="lamp-"]) :is(th,td):first-child{width:90px}
+code,pre{font:14px/1.65 Consolas,monospace}code{background:#e4e9e7;padding:2px 5px;overflow-wrap:anywhere}pre{background:#232c30;color:white;padding:20px;overflow:auto}pre code{background:none;padding:0}
+.measure{background:#192125;color:white;margin:20px 0;padding:14px 16px 16px}
+.measure label{cursor:pointer;font-weight:600;display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-bottom:12px}
+.measure input{accent-color:#f88153;width:18px;height:18px}
+.measure small{color:#d5dedf;font-size:13px;display:block;margin-top:10px;line-height:1.65}
+.measure-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.measure svg{display:block;width:100%}
+.measure svg image{width:960px;height:660px}
+.measure figcaption{padding:0 0 6px;font-size:14px}.measure figure{margin:0}
+.measure:has(input:not(:checked)) g{display:none}
+@media(max-width:660px){.measure-grid{grid-template-columns:auto}}
+@media print{.measure{background:white;color:black}.measure small{color:#333}}
+.compare{max-width:780px;margin:24px auto;background:#191d20;color:#fff}
+.frame{position:relative;--reveal:50%;isolation:isolate}
+.frame img{width:100%}.prev{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+.frame:after{position:absolute;content:'';top:0;bottom:0;width:2px;background:white;left:var(--reveal);box-shadow:0 0 4px #111}
+.frame span{position:absolute;top:10px;background:#12171ccc;font-size:13px;padding:3px 10px;color:white}
+.l{left:10px}.r{right:10px}
+.compare label{display:flex;padding:13px 18px;align-items:center;gap:16px;font-size:14px}.compare input{flex:1;min-width:30px;accent-color:#ff7867;cursor:ew-resize}
+.tools{display:flex;gap:16px;flex-wrap:wrap;margin:28px 0} .tools a{background:#982e23;color:white;padding:8px 15px;text-decoration:none;font-size:14px;font-weight:600}
+.tools a+a{background:#223235}footer{border-top:1px solid #ced1d0;padding-top:20px;margin-top:42px}
+@media(max-width:700px){nav,main{padding-left:17px;padding-right:17px}nav{gap:15px;height:53px}nav b{font-size:16px}main{padding-top:30px}h2{font-size:23px}h3{font-size:20px}body{font-size:15px}table:has(img){font-size:12px}th,td{padding:7px}table:has([src*="lamp-"]) :is(th,td):first-child{width:54px}}
+@media print{header,.tools,.compare,footer{display:none}body{background:white;font-size:10pt}main{padding:0}table{min-width:0;font-size:8pt}td,th{padding:5px}th{color:#222;background:#eee}tr,img{break-inside:avoid}h2,h3{break-after:avoid}.scroll{overflow:visible}}
+</style></head><body id="top"><header><nav><b>FORMA</b><a aria-current="page" href="ART.html">美术制作</a><a href="OPTIMIZATION.html">性能优化</a></nav></header><main><h1>FORMA 车辆美术制作与验收</h1>
+<p><a href="../README.md">项目说明</a> · <a href="OPTIMIZATION.html">性能优化文档</a> · <a href="../index.html#coupe">红车展厅</a> · <a href="../index.html#silver">银车展厅</a></p>
+<p><strong>先看车身剪影，再看高光怎么移动，最后看近处零件。</strong> 这三次检查各能排除一类问题。轴距或车顶弧度不对，灯光再漂亮也不像原车。轮廓对了，漆面上的长亮带仍可能在轮拱处折断。车子转到正前或正后，灯碗、进气口和下包围才会暴露深度不够的问题。</p>
+<p>本文中的车图都是本地网页实时生成后的截屏。实车和 GT7 参考只保留外链。图片、制作记录和压测数据都在网页之外，单独拷走根目录的 <code>index.html</code> 仍可离线看车。</p>
+<div class="tools"><a href="#views">打开两车对照机位 ↓</a><a href="#lamp">查看 911 大灯对照 ↓</a><a href="#spacing">对照实拍灯距 ↓</a><a href="../index.html#headlight">打开网页大灯特写 ↗</a></div><h2>1　从参考图确定比例</h2>
+<p><a href="../README.md">原厂车库</a>列出七款车型和原来的 GT7 参考。第一轮使用前后斜角，确定车身姿态、轮圈、漆色和主要分件。第二轮对两款跑车补看实车，正侧面核对车轮与座舱，正前和正后核对横向位置，斜角检查零件深度。不同市场的轮圈、牌照和排气配置可能不同，比较时按同一组照片判断。</p>
+<p>模型用米作单位，车头向 −X，车顶向 +Y，两侧沿 ±Z。先把轮心放在纵向 ±半轴距，轮心高度取轮胎半径，再布置前后悬、轮拱、窗台和车顶。下表是项目采用的原厂预设，尺寸单位为毫米。局部曲线控制点由看图调整，缺少原厂曲面数据。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>车型</th>
+<th>长 × 宽 × 高</th>
+<th style="text-align: right;">轴距</th>
+<th>远看先认什么</th>
+<th>近看再补什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toyota GR Supra RZ</td>
+<td>4380 × 1865 × 1295</td>
+<td style="text-align: right;">2470</td>
+<td>长机盖、座舱后移、双隆起车顶、鸭尾</td>
+<td>六枚透镜、三段进气、门侧弧形切面</td>
+</tr>
+<tr>
+<td>Porsche 911 Turbo S (992)</td>
+<td>4534 × 1900 × 1303</td>
+<td style="text-align: right;">2450</td>
+<td>圆拱车顶、凸起前翼子板、宽后肩</td>
+<td>椭圆灯、四点灯光、后轮前的进气口</td>
+</tr>
+<tr>
+<td>Volvo 240 SE Estate</td>
+<td>4790 × 1709 × 1461</td>
+<td style="text-align: right;">2650</td>
+<td>长平车顶、直立尾门、厚黑保险杠</td>
+<td>格栅斜杠、矩形灯刷、轮盖</td>
+</tr>
+<tr>
+<td>Volkswagen Golf VII GTI</td>
+<td>4275 × 1800 × 1450</td>
+<td style="text-align: right;">2631</td>
+<td>三门掀背、短后悬、粗后柱</td>
+<td>红色格栅饰条、双透镜和蜂窝网</td>
+</tr>
+<tr>
+<td>Ford F-150 SVT Raptor</td>
+<td>5603 × 2192 × 1994</td>
+<td style="text-align: right;">3386</td>
+<td>驾驶室与货斗分开、大圆轮拱</td>
+<td>黑色宽轮眉、货斗内筋、厚胎壁</td>
+</tr>
+<tr>
+<td>Mitsubishi Lancer Evolution IX MR</td>
+<td>4491 × 1770 × 1440</td>
+<td style="text-align: right;">2625</td>
+<td>三厢、高尾翼、方肩宽体</td>
+<td>偏置车牌、中冷器、机盖开孔</td>
+</tr>
+<tr>
+<td>Suzuki Jimny Sierra JC</td>
+<td>3551 × 1646 × 1730</td>
+<td style="text-align: right;">2250</td>
+<td>短轴、平直车顶、外挂备胎</td>
+<td>五槽格栅、梯形轮眉和黑色包围</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../src/recipes.js">预设</a>保存尺寸与造型选项。<a href="../src/fleet.js">车型表</a>记录名称、总长和参考图入口。展厅点「原厂参数」可排除随机改装的影响。点「GT7 对照图」的前或后，会停止自转、恢复参考机位并打开外链。911 前侧用亮棚，其余对照用暗棚。</p>
+<h2>2　用固定机位检查两款跑车</h2>
+<p>进入展厅后点一下画布，按 <strong>1–8</strong> 切换机位，按 <strong>H</strong> 隐藏界面，<strong>Esc</strong> 恢复。数字键保持当前灯光和车型。拖动后再次按相同数字即可回到原机位。恢复视角按钮回到展厅默认机位。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>键</th>
+<th>检查视角</th>
+<th>对照时先检查的部位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1、5</td>
+<td>正前、正后</td>
+<td>左右灯距占车宽的比例，格栅或扩散器相对轮胎底部的高度</td>
+</tr>
+<tr>
+<td>3、7</td>
+<td>两侧正侧</td>
+<td>对齐两轮中心，看前后悬、前风挡起点、车顶峰值和后窗落点</td>
+</tr>
+<tr>
+<td>2、4</td>
+<td>低机位斜前、斜后</td>
+<td>近远轮大小差、灯罩倾角、翼子板与包围的衔接</td>
+</tr>
+<tr>
+<td>6、8</td>
+<td>另一侧斜后、高位斜前</td>
+<td>鸭尾和尾翼深度、机盖两侧隆起、挡风玻璃边缘接缝</td>
+</tr>
+</tbody>
+</table></div>
+<p>用<a href="../src/studio.js">相机代码</a>里的 <code>frame</code> 分开控制方位、仰角、距离和垂直视场。正侧机位后撤，减小两端透视变形。斜角把镜头移近，按前后轮投影大小差检查透视。方位从车头量起，按 2 时 Supra 为 50.6°、911 为 43.7°。新机位先在 900 × 600 画面里标出前后轮心、车牌、车顶等点，再根据投影误差估算角度、距离和取景位置。以 <a href="https://www.carrerafever.net/wp-content/uploads/2021-Porsche-911-Turbo-S-Exterior_front-1200x800.jpg">911 斜前图</a>为例，轮心实拍约在 (433, 378) 和 (719, 356)，同尺寸渲染约为 (435, 378) 和 (716, 351)。两者相差数像素，车灯和车窗还要单独检查。切换宽高比时，按画布宽、高相对参考画幅的较小缩放比适配这些机位，并保留构图中心的偏移。照片没有完整相机内外参，这些属于人工匹配的复查机位。</p>
+<h3 id="views">直接打开环车机位</h3>
+<p>下表链接会载入原厂配色并隐藏界面。按 <strong>Esc</strong> 恢复操作栏。911 的九宫格使用亮棚，Supra 的九宫格使用暗棚，方便沿车身追踪同一条高光。直接打开对应链接会按参考照片的明暗选择灯棚，后续数字键保留当前灯光。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查位置</th>
+<th>911 Turbo S</th>
+<th>GR Supra RZ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正前</td>
+<td><a href="../index.html#porsche-1">机位 1</a></td>
+<td><a href="../index.html#coupe-1">机位 1</a></td>
+</tr>
+<tr>
+<td>低位斜前</td>
+<td><a href="../index.html#porsche-2">机位 2</a> · <a href="https://www.carrerafever.net/wp-content/uploads/2021-Porsche-911-Turbo-S-Exterior_front-1200x800.jpg">银车参考</a></td>
+<td><a href="../index.html#coupe-2">机位 2</a> · <a href="https://cdn-image.as-web.jp/2020/02/18192113/ISO_2375.jpg">红车参考</a></td>
+</tr>
+<tr>
+<td>正侧</td>
+<td><a href="../index.html#porsche-3">机位 3</a></td>
+<td><a href="../index.html#coupe-3">机位 3</a></td>
+</tr>
+<tr>
+<td>低位斜后</td>
+<td><a href="../index.html#porsche-4">机位 4</a> · <a href="https://www.carrerafever.net/wp-content/uploads/2021-Porsche-911-Turbo-S-Exterior_rear-angle-1200x800.jpg">银车参考</a></td>
+<td><a href="../index.html#coupe-4">机位 4</a> · <a href="https://cdn-image.as-web.jp/2020/02/18190909/ISO_2398.jpg">红车参考</a></td>
+</tr>
+<tr>
+<td>正后</td>
+<td><a href="../index.html#porsche-5">机位 5</a></td>
+<td><a href="../index.html#coupe-5">机位 5</a></td>
+</tr>
+<tr>
+<td>另一侧斜后</td>
+<td><a href="../index.html#porsche-6">机位 6</a></td>
+<td><a href="../index.html#coupe-6">机位 6</a></td>
+</tr>
+<tr>
+<td>另一侧正侧</td>
+<td><a href="../index.html#porsche-7">机位 7</a></td>
+<td><a href="../index.html#coupe-7">机位 7</a></td>
+</tr>
+<tr>
+<td>高位斜前</td>
+<td><a href="../index.html#porsche-8">机位 8</a> · <a href="https://www.carrerafever.net/wp-content/uploads/2021-Porsche-911-Turbo-S-Exterior_front-angle-1200x800.jpg">银车参考</a></td>
+<td><a href="../index.html#coupe-8">机位 8</a> · <a href="https://www.toyota-media.ch/_storage/asset/118200/storage/master/file/1266787/download/Toyota_Supra_Red_Studio_007.jpg">丰田棚拍</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>机位 6 和 7 主要检查另一侧的轮廓和左右一致性，部分取景沿用对侧照片的镜像关系。Supra 高位参考取自同代车型的海外棚拍，细部配置可能与日规 RZ 有差别。</p>
+<h3 id="lamp">911 大灯专项对照</h3><section class="compare" aria-label="911 灯组前后对照">
+<div class="frame"><img src="assets/lamp-after-9.jpg" alt="调整后"><img class="prev" src="assets/lamp-before-9.jpg" alt="调整前"><span class="l">调整前</span><span class="r">调整后</span></div>
+<label>拖动比较斜前灯组 <input type="range" value="50" aria-label="显示调整前画面的比例" oninput="this.closest('section').querySelector('.frame').style.setProperty('--reveal', this.value+'%')"></label></section>
+<p>在<a href="../index.html#headlight">大灯特写</a>里按 <strong>9</strong> 看斜前，按 <strong>0</strong> 看正前，按 <strong>1</strong> 退回整车。数字键 9 和 0 仅在 911 展厅生效。近景的旋转中心跟着灯座走。先与<a href="https://67cdn.co.uk/137/3/460375/174231499667d99df467312_0s2a2698.jpg">银车灯组特写</a>对照外圈和玻璃，再看<a href="https://s3.amazonaws.com/dcmcarimages/car-images/Porsche/911-Turbo-S/668760/WP0AD2A95MS257909_14.jpg">日光下的内部结构</a>和 <a href="https://hips.hearstapps.com/hmg-prod/images/911-turbo-6-1583173694.jpg">AutoWeek 点亮特写</a>。三张照片的光照、曝光和点亮状态不同，不能拿白色像素的面积直接衡量灯具大小。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>机位</th>
+<th>专项调整前的网页渲染</th>
+<th>调整后的网页渲染</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9 · 斜前</td>
+<td><img alt="旧版灯罩右下部分被翼子板挡住" src="assets/lamp-before-9.jpg" /></td>
+<td><img alt="新版完整灯圈，独立透镜与灯碗" src="assets/lamp-after-9.jpg" /></td>
+</tr>
+<tr>
+<td>0 · 正面</td>
+<td><img alt="旧版四根亮线围绕圆形投影灯" src="assets/lamp-before-0.jpg" /></td>
+<td><img alt="新版上下两层透镜、四个带折边的导光单元" src="assets/lamp-after-0.jpg" /></td>
+</tr>
+<tr>
+<td>低机位</td>
+<td><img alt="旧版翼子板挡住半圈和一个发光点" src="assets/lamp-before-low.jpg" /></td>
+<td><img alt="新版从低处仍能看到完整下边缘" src="assets/lamp-after-low.jpg" /></td>
+</tr>
+<tr>
+<td>外侧俯视</td>
+<td><img alt="旧版外圈与车漆相交" src="assets/lamp-before-tilt.jpg" /></td>
+<td><img alt="新版灯口沿翼子板平顺收口" src="assets/lamp-after-tilt.jpg" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>同一行使用相同的角度、距离和亮棚，视口 690 × 470，取景中心跟随灯座。后两排每次先按 9，再从画面中点附近向左上拖约 23 × 25 px，或向左下拖约 35 × 6 px。左列摄于第一轮车身调整之后。右列包括后续翼子板、侧标灯和玻璃反射的改动。两列都是项目渲染。实拍请点上面的链接。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>实拍观察</th>
+<th>发现的问题</th>
+<th>在<a href="../src/sport.js">跑车代码</a>中做的改动</th>
+<th>验收动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>亮边外还有一圈连续的深色密封圈</td>
+<td>灯座与翼子板分别画，斜看外下角被车漆盖住</td>
+<td>灯罩用两根斜轴定位，机盖用同一组轴反算椭圆范围，向内压出灯碗，外侧滚回翼子板。重调前翼子板冠部</td>
+<td>从正前转向侧面，盯住离车轮最近的一段边圈</td>
+</tr>
+<tr>
+<td>外罩斜躺，主透镜正对前方</td>
+<td>原透镜和罩子一起躺倒，正面看像一个小圆点</td>
+<td>外罩、密封圈、金属窄边、暗灯碗各建一层。内部用朝前的圆角矩形框包住曲面透镜，另加上部光学单元</td>
+<td>先按 0 看内外圈比例，再按 9 看前后层次</td>
+</tr>
+<tr>
+<td>四点灯位于独立反光杯的边缘</td>
+<td>旧版四根短白棒没有支撑结构</td>
+<td>四组发光面各自带一段折返，近景追加反光面、边框、内侧支架和底部细筋</td>
+<td>比较灯点位置和间距，换到暗棚检查白色部分是否连成一圈</td>
+</tr>
+<tr>
+<td>玻璃反光随相机滑动，外圈车漆平顺</td>
+<td>深凹槽的面法线被平均到漆面上，形成锯齿亮边</td>
+<td>灯罩按视线和反射方向调节蓝灰反射及透明度。高档单独计算未挖槽时的外皮法线，隐蔽的槽壁不再拖歪外侧高光</td>
+<td>在 9 的基础上小幅左右拖动，看反光是否移动、边圈是否保持连续</td>
+</tr>
+</tbody>
+</table></div>
+<p>这一轮解决了可复现的遮挡问题。实拍中的透镜内部折射、微小铭文、反光杯切面和环境倒影仍有差别。这里按外观做了近似，没有做车灯光学仿真。特写的局部角度与实拍也没有逐像素配准。</p>
+<h3 id="spacing">再回整车看一次灯距</h3><div class="measure"><label><input type="checkbox" checked>叠加实拍灯圈测量线</label>
+<div class="measure-grid"><figure><figcaption>第一轮 · 灯罩偏长，两灯靠内</figcaption>
+<svg viewBox="128 222 704 228" role="img" aria-label="第一轮 · 灯罩偏长，两灯靠内，对照实车灯圈的投影位置">
+<image href="assets/911-front-initial.jpg" width="960" height="660"/>
+<g fill="none" stroke="#391800" stroke-width="4" opacity=".78"><ellipse cx="248.42" cy="346.74" rx="42.11" ry="41.23"/><ellipse cx="711.58" cy="346.74" rx="42.11" ry="41.23"/><path d="M248.42,346.74h463.16 M461,402h38 M480,394v16"/></g>
+<g fill="none" stroke="#ffab42" stroke-width="2.3"><ellipse cx="248.42" cy="346.74" rx="42.11" ry="41.23"/><ellipse cx="711.58" cy="346.74" rx="42.11" ry="41.23"/><path d="M248.42,346.74h463.16 M461,402h38 M480,394v16"/></g></svg></figure><figure><figcaption>校准后 · 正面机位 1</figcaption>
+<svg viewBox="128 222 704 228" role="img" aria-label="校准后 · 正面机位 1，对照实车灯圈的投影位置">
+<image href="assets/911-front.jpg" width="960" height="660"/>
+<g fill="none" stroke="#391800" stroke-width="4" opacity=".78"><ellipse cx="243.79" cy="343.63" rx="42.95" ry="42.05"/><ellipse cx="716.21" cy="343.63" rx="42.95" ry="42.05"/><path d="M243.79,343.63h472.42 M461,400h38 M480,392v16"/></g>
+<g fill="none" stroke="#ffab42" stroke-width="2.3"><ellipse cx="243.79" cy="343.63" rx="42.95" ry="42.05"/><ellipse cx="716.21" cy="343.63" rx="42.95" ry="42.05"/><path d="M243.79,343.63h472.42 M461,400h38 M480,392v16"/></g></svg></figure></div>
+<small>橙色椭圆按实拍外框估算。先按车宽等比缩放，再对齐机盖前缝中点（十字）。横线连接实拍推算的两灯中心。关闭测量线可以看清渲染外圈。</small></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>第一轮大灯调整后</th>
+<th>再校准灯位和正面机位后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="旧版两灯偏向机盖中线" src="assets/911-front-initial.jpg" /></td>
+<td><img alt="灯座向外移并收小纵向高度" src="assets/911-front.jpg" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>以<a href="https://www.europeanprestige.co.uk/blobs/stock/190/images/1e4de397-9beb-4298-bfa9-17b8c3f59b32/1j6a2874-2.jpg">银色 992 正面照片</a>为基准。照片和两次渲染都放进 960 × 660 视口，取左右灯圈外接框的横向中点。两点水平距离除以前脸可见车身宽度，排除后视镜和小饰件。这个比值可以消除图片整体缩放带来的误差，仍受相机距离和焦段影响。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>画面</th>
+<th style="text-align: right;">估读的两灯中心距</th>
+<th style="text-align: right;">估读车宽</th>
+<th style="text-align: right;">比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实拍</td>
+<td style="text-align: right;">528 px</td>
+<td style="text-align: right;">684 px</td>
+<td style="text-align: right;">约 77%</td>
+</tr>
+<tr>
+<td>调整中</td>
+<td style="text-align: right;">437 px</td>
+<td style="text-align: right;">600 px</td>
+<td style="text-align: right;">约 73%</td>
+</tr>
+<tr>
+<td>最终机位 1</td>
+<td style="text-align: right;">472 px</td>
+<td style="text-align: right;">612 px</td>
+<td style="text-align: right;">约 77%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>再查单灯尺寸和高度。</strong> 实拍中单灯约 96 × 94 px，按最终画面车宽换算约为 86 × 84 px。网页外圈约 86 × 86 px。以机盖前缝中点为基准，实拍灯心约高出 63 px，折算至最终画面应高出约 56 px，实测约 59 px。这个差距只有几像素，对机盖造型和相机俯仰都很敏感。</p>
+<p>模型把每侧灯座中心从车身半宽的 68.5% 移到 72.2%，外圈纵向半高从 142 mm 降至 115 mm。正面机位缩短拍摄距离，再用视场角控制构图。照片中单灯宽高接近 1，网页正视外框也从偏高调到近圆。这里是人工读图，边缘判断会有数像素偏差。实车车窗更暗、灯内亮区更复杂，接近一个投影比例不代表全部造型都吻合。</p>
+<h3>911 Turbo S 的全车复查</h3>
+<p>参考 <a href="https://www.carrerafever.net/2021-porsche-911-turbo-s-exterior/">992.1 银车多角度图集</a>、<a href="https://www.europeanprestige.co.uk/blobs/stock/190/images/1e4de397-9beb-4298-bfa9-17b8c3f59b32/1j6a2874-2.jpg">正前实拍</a>、<a href="https://img.autocarindia.com/Galleries/20200303050559_2020-Porsche-911-Turbo-S-re.jpg?q=75&amp;w=728">正后图</a>和<a href="https://newsroom.porsche.com/dam/jcr%3A17f739a0-1faf-49fc-a298-eb739bde18ac/PAG-911-Turbo-S_PM_EN_EmpCo-Discl.pdf#page=9">保时捷技术资料第 9 页</a>。实拍中含 2021 年款同代车，项目仍使用 2020 款预设。</p>
+<p><img alt="911 正前、两侧、前后斜角、正后和高机位的网页渲染" src="assets/911-views.jpg" /></p>
+<p>上排按 1、3、5，中排按 2、4、8，下排按 6、7 和恢复视角。第二张图尤其适合检查后轮是否比前轮略大、进气口是否向后上方倾斜。</p>
+<ul>
+<li><strong>轮组</strong>。原来前后轮外径相同。按原厂前 255/35 R20、后 315/30 R21 的相对关系，后轮半径改为前轮的 1.052 倍，轮圈直径比取 21/20，胎宽按 315/255 缩放。预设前轮半径沿用 345 mm，胎宽采用轮廓缩放，绝对尺寸有近似。前后轮距分别设为 1583 和 1600 mm，后轮拱和旋转轴一起跟随。轮圈增加分叉切削面、中央锁和带孔制动盘，两轴的卡钳都固定在靠近座舱的一侧。</li>
+<li><strong>车身</strong>。风挡起点和侧窗收尾按侧视调整。门后缘向下前方回收，后轮前的进气口在侧围上压出凹面，后缘加导流面。头部两侧进气口上沿向外抬起。尾部采用贯穿灯、双侧成对矩形尾嘴和有厚度的尾翼。尾翼固定在展示位置。后风挡向下收窄，玻璃外侧补上漆面。后翼底座从甲板向上收进，留出刹车灯和后灯带之间的车身色区域。</li>
+<li><strong>看图复核</strong>。侧面看进气口、把手和轮心是否有合理间距。斜后看尾翼边缘和灯带是否分离。低机位看下包围和轮胎之间有没有悬空。</li>
+</ul>
+<h3>GR Supra RZ 的全车复查</h3>
+<p>对照 <a href="https://www.as-web.jp/car/566462/attachment/iso_2484">autosport web 的同一辆红色 RZ</a>，可分别看<a href="https://cdn-image.as-web.jp/2020/02/18190859/ISO_2371.jpg">正前</a>、<a href="https://cdn-image.as-web.jp/2020/02/18190906/ISO_2391.jpg">正侧</a>、<a href="https://cdn-image.as-web.jp/2020/02/18190849/ISO_2463.jpg">正后</a>、<a href="https://cdn-image.as-web.jp/2020/02/18192113/ISO_2375.jpg">斜前</a>和<a href="https://cdn-image.as-web.jp/2020/02/18190909/ISO_2398.jpg">斜后</a>。另参考<a href="https://global.toyota/jp/newsroom/toyota/28086838.html">丰田发布资料</a>确认车型与造型特征。</p>
+<p><img alt="红色 Supra RZ 在同一组环车机位下的网页渲染" src="assets/supra-views.jpg" /></p>
+<ul>
+<li><strong>正侧</strong>。原来的柱体末端上缘比下缘还低，局部面片倒置。前后柱与腰线现在使用同一条边，前后风挡下沿落到机盖和后盖曲面。风挡起点后移，后侧窗缩尖。门侧的饰口顺着凹面收窄。轮圈采用五组双色分叉轮辐，前轮后上方加入贴合曲面的饰口。</li>
+<li><strong>正前与斜前</strong>。内眼角压薄，外端收进翼子板，每侧六枚灯杯分成两组。调整三段进气口的宽窄和翻边，增加鼻尖附近的明暗变化。低角度看灯带能否与进气口分开。</li>
+<li><strong>正后与斜后</strong>。鸭尾向两侧降低，尾灯外端接入竖向饰口。调整牌照台、黑色下包围、水平反光条，补中央 15 点倒车灯和双圆尾管内壁。检查两侧轮眉的亮带能否一路过渡到车尾。</li>
+</ul>
+<h2>3　如何让车漆显出车身曲率</h2>
+<p><img alt="银色 911 在亮棚中的翼子板、门面和后轮肩部反射" src="assets/silver.jpg" /></p>
+<p><strong>看银车时，沿前轮上方的亮带一路看到后轮。</strong> 同一条棚灯反射在拱顶收窄，在门板上放宽，到后轮前又被进气口截断。若亮带锯齿恰好跟网格的行列重合，应先查法线。若亮带很顺，轮拱仍不够饱满，再查截面高度和板件宽度。</p>
+<ol>
+<li><strong>分开画中线与肩部。</strong> <a href="../src/sport.js">跑车</a>用 <code>center</code> 画机盖中线，<code>crown</code> 控制翼子板峰值，<code>extent</code> 给出各纵向截面的半宽，<code>sideW</code> 再按高度叠加腰线、内凹和裙边。Supra 门面凹陷系数为 46 mm，911 为 14 mm。这是曲线权重，不能直接当作实车凹槽深度。轮拱在侧板上按圆弧裁去，弧形边缘加密采样。</li>
+<li><strong>让高光跨过应当平顺的接缝。</strong> <a href="../src/car.js">网格工具</a>把相邻采样点连成带索引的三角形。精细侧板沿纵向和高度方向各取前后 0.2 mm 的点，估算曲面法线，降低轮眉密集采样留下的细纹。保险杠转角逐渐混合侧围法线。车门缝、灯具密封圈和硬折线保留独立边界。</li>
+<li><strong>按照车型选择截面。</strong> <a href="../src/sedan.js">Evo</a>用八次幂把轮眉顶部拉平。<a href="../src/touring.js">旅行车和掀背车</a>共用板件生成方法，分别建造矩形灯、格栅斜杠、红饰条和蜂窝网。<a href="../src/utility.js">猛禽与吉姆尼</a>用不同的拱线控制圆轮眉与梯形轮眉。改宽或改高时，包围和分缝跟着同一组车身坐标走。</li>
+<li><strong>用轮胎和轮毂交代尺度。</strong> <a href="../src/wheels.js">轮组</a>把断面绕轴旋转生成胎肩、胎壁和轮圈唇边，胎面加沟槽。轮辐由截面挤出后沿圆周复制，机加工边、暗底、刹车盘和卡钳分开上材质。皮卡保留更厚的黑色胎壁。转动车轮时卡钳固定。</li>
+</ol>
+<h3>同一车色、机位和灯光，只改变光泽滑杆</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>低光泽 0</th>
+<th>默认光泽 0.9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="低光泽红车，车门暗部均匀" src="assets/matte.jpg" /></td>
+<td><img alt="默认红车，亮带经过肩部和侧裙" src="assets/studio.jpg" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>两图金属度都是 0.55。可复现的办法是打开红车，恢复原厂参数和暗棚默认视角，在「调整造型」里只改光泽度，关面板后再按 H。重点看机盖两边的亮带、前翼子板和门底向后上挑的反光。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><a href="../src/car.js">车漆参数</a></th>
+<th style="text-align: right;">光泽 0</th>
+<th style="text-align: right;">光泽 0.9</th>
+<th>画面中的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>底漆粗糙度</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">0.224</td>
+<td>大片漫开的亮斑变窄</td>
+</tr>
+<tr>
+<td>清漆强度</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">0.99001</td>
+<td>表面第二层反射更明显</td>
+</tr>
+<tr>
+<td>清漆粗糙度</td>
+<td style="text-align: right;">0.540</td>
+<td style="text-align: right;">0.0648</td>
+<td>棚灯边缘变清晰</td>
+</tr>
+<tr>
+<td>环境反射强度</td>
+<td style="text-align: right;">0.450</td>
+<td style="text-align: right;">0.999</td>
+<td>车身侧面与周围明暗关系更明显</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>coat</code> 同时调整以上四项。片元着色器再根据反射方向、视角和法线补亮带，朝上的机盖保留一部分底色。对比图展示的是滑杆的综合效果，无法由此拆出单独一项的贡献。</p>
+<h2>4　用光照和接地关系判断材质</h2>
+<p><a href="../src/studio.js">摄影棚</a>用九块明暗不同的平面搭出长条柔光箱与暗部，运行时生成按粗糙度预过滤的环境反射。主光、轮廓光和 ACES 色调映射一起控制亮部。车窗叠加环境反射，透过玻璃能看到座椅、头枕和方向盘的轮廓。内饰只覆盖从车外可见的部分。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>检查动作</th>
+<th>常见问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>暗棚</td>
+<td>绕车转半圈，观察亮带和倒影</td>
+<td>亮带突然折断、门缝漂浮、亮漆失去车色</td>
+</tr>
+<tr>
+<td>亮棚</td>
+<td>正侧看银色车，再缓慢压低镜头</td>
+<td>翼子板上出现不随造型变化的暗坑，车轮看似离地</td>
+</tr>
+<tr>
+<td>黄昏、夜景</td>
+<td>前后各绕一次，看灯具边界</td>
+<td>发光面吞掉灯碗，尾灯连成大块，玻璃全黑</td>
+</tr>
+<tr>
+<td>百车路口</td>
+<td>固定同一批车升降镜头，再暂停切精度</td>
+<td>车窗明暗突变，轮圈消失，远处车辆只剩色块</td>
+</tr>
+</tbody>
+</table></div>
+<p>展厅按底盘外形和四个轮胎接地点计算软阴影。暗棚另用向下翻转的相机生成地面倒影，再模糊并衰减。路口用共享的接触阴影。路面、斑马线和信号灯也由<a href="../src/intersection.js">路口代码</a>和<a href="../src/signals.js">灯组代码</a>绘制，俯视时能直接看到信号变化。</p>
+<h2>5　减面后必须再看一遍</h2>
+<p>以下截图用默认种子 1、1440 × 900 视口和柔光，重置并暂停同一帧，镜头高度 6 米，选同一辆金色 Supra。切换「模型精度」后裁取相同的 380 × 245 区域。强制低档放在近处，是为了放大瑕疵。自动档在这个位置会选更高精度。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>全精度 · LOD 0</th>
+<th>中精度 · LOD 1</th>
+<th>低精度 · LOD 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="全精度轮辐和内饰" src="assets/detail-full.jpg" /></td>
+<td><img alt="中精度仍可辨认轮圈和玻璃" src="assets/detail-medium.jpg" /></td>
+<td><img alt="低精度玻璃和轮辐变化" src="assets/detail-balanced.jpg" /></td>
+</tr>
+</tbody>
+</table></div>
+<p>先看前后悬、车顶双隆起、轮拱和主灯剪影，再看挡风玻璃、后视镜、轮辐和卡钳。前两档仍能从玻璃看进座舱，低档玻璃更实，卡钳和轮圈细件减少。若删掉一个零件后车种难以识别，先恢复它的外边线。若只是近景放大后才看见少了一条饰筋，可保留简化。具体三角形数、切换距离和性能代价见<a href="OPTIMIZATION.html">优化文档</a>。</p>
+<h2>6　每次改车后怎样复核</h2>
+<ul>
+<li>在项目根目录执行 <code>npm test</code>。<a href="../tests/studio.test.js">尺寸与配方测试</a>检查预设车长、宽、高和轴距到毫米，排除后视镜与天线，另查四轮落地、极限参数的有限值和位流回读。<a href="../tests/wheels.test.js">轮组测试</a>核对前后轮尺寸比例和行驶中的旋转中心。</li>
+<li><a href="../tests/sports.test.js">跑车测试</a>检查两车前后柱的上缘始终不低于下缘。对 911 左右灯圈和八处日行灯，从采样点向四组视线方向发射短射线，检查机盖、侧板和保险杠有无挡住光线。覆盖正前、斜前和侧向低机位的部分角度。</li>
+<li>运行 <code>npm run test:browser</code>。<a href="../tests/browser.mjs">浏览器检查</a>断网打开页面，截取七款车的前后视角，检查 911 十个快捷机位是否产生不同画面。另在 960 × 660 的银车亮棚正面截图中，从多条水平扫描线估算灯圈和车身边界。两灯中心距占车宽的比例偏离实拍估值超过约 2 个百分点时，检查会报错。这个阈值用于发现构图和造型回退，只适用于上述固定条件。图片写入 <code>output/playwright/</code>。测试会拦截 GT7 外链，只能检验地址和界面行为。</li>
+<li>人工复看时先对齐轮心和地面，再看车顶、灯距和开口边缘。每处改动至少同时看正视和斜视。在图上记下车款、原厂或改装、灯光、机位、视口、精度和缺陷位置，改后用相同条件回拍。</li>
+</ul>
+<p><strong>验收边界</strong>　固定机位、尺寸和局部遮挡可以重复检查。原车的精确曲率、每个拍摄角度的像素差异、所有改装组合的零件干涉仍未完整测量。照片的一处倒影也会随现场环境改变，不能单凭这一处反光判断板件位置。</p>
+<footer><a href="#top">返回顶部 ↑</a>　<a href="ART.md">Markdown 源文档</a></footer></main></body></html>

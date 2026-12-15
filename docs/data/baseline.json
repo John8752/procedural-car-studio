@@ -1,0 +1,634 @@
+{
+  "note": "本轮车型调整前的历史记录。网页哈希在归档时计算，原始测速脚本未在运行时记录网页哈希。",
+  "archivedAt": "2026-12-15T07:08:16.366Z",
+  "index": {
+    "file": "index.html",
+    "bytes": 356345,
+    "sha256": "8cee0f3381e0826ba59b1fa715998a1af4231a80f34e838f7821252591255aa8",
+    "scriptBytes": 842604,
+    "gzipScriptBytes": 238885,
+    "base64ScriptBytes": 318516,
+    "fontBytes": 5080,
+    "packedRecipeBytes": 379
+  },
+  "performanceSha256": "dfa850c3d1a4c6c58810c210e2f87adb26f58e9246a15a3ad608fd31386b10c5",
+  "browser": "158.0.8127.109",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "offline": true,
+  "duration": 28000,
+  "errors": [],
+  "rows": [
+    {
+      "quality": "auto",
+      "altitude": 92,
+      "through": 111,
+      "view": {
+        "inView": 100,
+        "lod": [
+          0,
+          0,
+          100
+        ]
+      },
+      "device": {
+        "samples": 54,
+        "meanClockMHz": 927.6,
+        "meanUtilizationPct": 36.9,
+        "meanPowerW": 40.8
+      },
+      "canvasId": "view",
+      "canvas": [
+        2160,
+        1021
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "timerAvailable": true,
+      "elapsedMs": 28009,
+      "frames": 1680,
+      "fps": 59.98,
+      "frameMs": 16.7,
+      "p95ms": 16.8,
+      "drawCalls": 185,
+      "triangles": 1645070,
+      "drawElementsInstanced": 180,
+      "totalDrawElementsInstanced": 302400,
+      "gpuSamples": 1680,
+      "gpuMs": 7.134,
+      "gpu95ms": 8.379,
+      "disjoint": false,
+      "counters": {
+        "calls": {
+          "total": 310800,
+          "min": 185,
+          "median": 185,
+          "max": 185
+        },
+        "tris": {
+          "total": 2763717600,
+          "min": 1645070,
+          "median": 1645070,
+          "max": 1645070
+        },
+        "mainCalls": {
+          "total": 310800,
+          "min": 185,
+          "median": 185,
+          "max": 185
+        },
+        "mainTris": {
+          "total": 2763717600,
+          "min": 1645070,
+          "median": 1645070,
+          "max": 1645070
+        },
+        "instances": {
+          "total": 4401600,
+          "min": 2620,
+          "median": 2620,
+          "max": 2620
+        },
+        "instancedTris": {
+          "total": 2697051840,
+          "min": 1605388,
+          "median": 1605388,
+          "max": 1605388
+        },
+        "drawElements": {
+          "total": 3360,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawArrays": {
+          "total": 3360,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawElementsInstanced": {
+          "total": 302400,
+          "min": 180,
+          "median": 180,
+          "max": 180
+        },
+        "drawArraysInstanced": {
+          "total": 1680,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "idleMs": 1109.5,
+      "idleDrawCalls": 0
+    },
+    {
+      "quality": "auto",
+      "altitude": 42,
+      "through": 111,
+      "view": {
+        "inView": 84,
+        "lod": [
+          0,
+          56,
+          44
+        ]
+      },
+      "device": {
+        "samples": 54,
+        "meanClockMHz": 1403.2,
+        "meanUtilizationPct": 37.4,
+        "meanPowerW": 52.8
+      },
+      "canvasId": "view",
+      "canvas": [
+        2160,
+        1021
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "timerAvailable": true,
+      "elapsedMs": 28006.2,
+      "frames": 1679,
+      "fps": 59.95,
+      "frameMs": 16.7,
+      "p95ms": 16.8,
+      "drawCalls": 406,
+      "triangles": 3709866,
+      "drawElementsInstanced": 401,
+      "totalDrawElementsInstanced": 668554,
+      "gpuSamples": 1679,
+      "gpuMs": 7.79,
+      "gpu95ms": 9.108,
+      "disjoint": false,
+      "counters": {
+        "calls": {
+          "total": 676949,
+          "min": 374,
+          "median": 406,
+          "max": 408
+        },
+        "tris": {
+          "total": 6393632488,
+          "min": 2802210,
+          "median": 3709866,
+          "max": 5157634
+        },
+        "mainCalls": {
+          "total": 676949,
+          "min": 374,
+          "median": 406,
+          "max": 408
+        },
+        "mainTris": {
+          "total": 6393632488,
+          "min": 2802210,
+          "median": 3709866,
+          "max": 5157634
+        },
+        "instances": {
+          "total": 3852458,
+          "min": 1955,
+          "median": 2274,
+          "max": 2701
+        },
+        "instancedTris": {
+          "total": 6327006410,
+          "min": 2762528,
+          "median": 3670184,
+          "max": 5117952
+        },
+        "drawElements": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawArrays": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawElementsInstanced": {
+          "total": 668554,
+          "min": 369,
+          "median": 401,
+          "max": 403
+        },
+        "drawArraysInstanced": {
+          "total": 1679,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "idleMs": 1101.800000000745,
+      "idleDrawCalls": 0
+    },
+    {
+      "quality": "auto",
+      "altitude": 6,
+      "through": 111,
+      "view": {
+        "inView": 61,
+        "lod": [
+          50,
+          50,
+          0
+        ]
+      },
+      "device": {
+        "samples": 54,
+        "meanClockMHz": 1519,
+        "meanUtilizationPct": 35.8,
+        "meanPowerW": 62.5
+      },
+      "canvasId": "view",
+      "canvas": [
+        2160,
+        1021
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "timerAvailable": true,
+      "elapsedMs": 28006.3,
+      "frames": 1679,
+      "fps": 59.95,
+      "frameMs": 16.7,
+      "p95ms": 16.8,
+      "drawCalls": 389,
+      "triangles": 6542730,
+      "drawElementsInstanced": 384,
+      "totalDrawElementsInstanced": 609290,
+      "gpuSamples": 1679,
+      "gpuMs": 7.954,
+      "gpu95ms": 9.346,
+      "disjoint": false,
+      "counters": {
+        "calls": {
+          "total": 617685,
+          "min": 231,
+          "median": 389,
+          "max": 455
+        },
+        "tris": {
+          "total": 10984249688,
+          "min": 4040852,
+          "median": 6542730,
+          "max": 9753308
+        },
+        "mainCalls": {
+          "total": 617685,
+          "min": 231,
+          "median": 389,
+          "max": 455
+        },
+        "mainTris": {
+          "total": 10984249688,
+          "min": 4040852,
+          "median": 6542730,
+          "max": 9753308
+        },
+        "instances": {
+          "total": 2916551,
+          "min": 1478,
+          "median": 1742,
+          "max": 2073
+        },
+        "instancedTris": {
+          "total": 10917623610,
+          "min": 4001170,
+          "median": 6503048,
+          "max": 9713626
+        },
+        "drawElements": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawArrays": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawElementsInstanced": {
+          "total": 609290,
+          "min": 226,
+          "median": 384,
+          "max": 450
+        },
+        "drawArraysInstanced": {
+          "total": 1679,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "idleMs": 1108.5,
+      "idleDrawCalls": 0
+    },
+    {
+      "quality": "full",
+      "altitude": 92,
+      "through": 111,
+      "view": {
+        "inView": 100,
+        "lod": [
+          100,
+          0,
+          0
+        ]
+      },
+      "device": {
+        "samples": 54,
+        "meanClockMHz": 1927,
+        "meanUtilizationPct": 52.1,
+        "meanPowerW": 99.7
+      },
+      "canvasId": "view",
+      "canvas": [
+        2160,
+        1021
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "timerAvailable": true,
+      "elapsedMs": 28005.8,
+      "frames": 1679,
+      "fps": 59.95,
+      "frameMs": 16.7,
+      "p95ms": 16.8,
+      "drawCalls": 233,
+      "triangles": 25794618,
+      "drawElementsInstanced": 228,
+      "totalDrawElementsInstanced": 382812,
+      "gpuSamples": 1679,
+      "gpuMs": 11.149,
+      "gpu95ms": 12.287,
+      "disjoint": false,
+      "counters": {
+        "calls": {
+          "total": 391207,
+          "min": 233,
+          "median": 233,
+          "max": 233
+        },
+        "tris": {
+          "total": 43309163622,
+          "min": 25794618,
+          "median": 25794618,
+          "max": 25794618
+        },
+        "mainCalls": {
+          "total": 391207,
+          "min": 233,
+          "median": 233,
+          "max": 233
+        },
+        "mainTris": {
+          "total": 43309163622,
+          "min": 25794618,
+          "median": 25794618,
+          "max": 25794618
+        },
+        "instances": {
+          "total": 5555811,
+          "min": 3309,
+          "median": 3309,
+          "max": 3309
+        },
+        "instancedTris": {
+          "total": 43242537544,
+          "min": 25754936,
+          "median": 25754936,
+          "max": 25754936
+        },
+        "drawElements": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawArrays": {
+          "total": 3358,
+          "min": 2,
+          "median": 2,
+          "max": 2
+        },
+        "drawElementsInstanced": {
+          "total": 382812,
+          "min": 228,
+          "median": 228,
+          "max": 228
+        },
+        "drawArraysInstanced": {
+          "total": 1679,
+          "min": 1,
+          "median": 1,
+          "max": 1
+        }
+      },
+      "idleMs": 1103.5999999996275,
+      "idleDrawCalls": 0
+    }
+  ],
+  "modelUnits": "单车几何三角形数量，base 不含拉花，stripe 为开启拉花时额外增加的三角形。按 buildModel(type, level) 合并后的每个网格计算一次，不乘实例容量。",
+  "models": {
+    "coupe": {
+      "name": "GR Supra RZ",
+      "levels": [
+        {
+          "level": 0,
+          "base": 312412,
+          "stripe": 928
+        },
+        {
+          "level": 1,
+          "base": 118152,
+          "stripe": 300
+        },
+        {
+          "level": 2,
+          "base": 19780,
+          "stripe": 156
+        }
+      ],
+      "seed1": {
+        "cars": 15,
+        "stripes": 4
+      }
+    },
+    "porsche": {
+      "name": "911 Turbo S",
+      "levels": [
+        {
+          "level": 0,
+          "base": 337516,
+          "stripe": 928
+        },
+        {
+          "level": 1,
+          "base": 119712,
+          "stripe": 300
+        },
+        {
+          "level": 2,
+          "base": 21084,
+          "stripe": 156
+        }
+      ],
+      "seed1": {
+        "cars": 15,
+        "stripes": 3
+      }
+    },
+    "wagon": {
+      "name": "240 SE Estate",
+      "levels": [
+        {
+          "level": 0,
+          "base": 194068,
+          "stripe": 864
+        },
+        {
+          "level": 1,
+          "base": 70412,
+          "stripe": 304
+        },
+        {
+          "level": 2,
+          "base": 13448,
+          "stripe": 192
+        }
+      ],
+      "seed1": {
+        "cars": 14,
+        "stripes": 3
+      }
+    },
+    "hatch": {
+      "name": "Golf VII GTI",
+      "levels": [
+        {
+          "level": 0,
+          "base": 187048,
+          "stripe": 864
+        },
+        {
+          "level": 1,
+          "base": 70566,
+          "stripe": 304
+        },
+        {
+          "level": 2,
+          "base": 12880,
+          "stripe": 192
+        }
+      ],
+      "seed1": {
+        "cars": 14,
+        "stripes": 4
+      }
+    },
+    "pickup": {
+      "name": "F-150 SVT Raptor",
+      "levels": [
+        {
+          "level": 0,
+          "base": 224604,
+          "stripe": 1552
+        },
+        {
+          "level": 1,
+          "base": 84014,
+          "stripe": 424
+        },
+        {
+          "level": 2,
+          "base": 12498,
+          "stripe": 212
+        }
+      ],
+      "seed1": {
+        "cars": 14,
+        "stripes": 4
+      }
+    },
+    "sedan": {
+      "name": "Lancer Evo IX MR",
+      "levels": [
+        {
+          "level": 0,
+          "base": 281302,
+          "stripe": 1504
+        },
+        {
+          "level": 1,
+          "base": 87744,
+          "stripe": 516
+        },
+        {
+          "level": 2,
+          "base": 15732,
+          "stripe": 264
+        }
+      ],
+      "seed1": {
+        "cars": 14,
+        "stripes": 4
+      }
+    },
+    "suv": {
+      "name": "Jimny Sierra JC",
+      "levels": [
+        {
+          "level": 0,
+          "base": 232822,
+          "stripe": 1552
+        },
+        {
+          "level": 1,
+          "base": 73140,
+          "stripe": 424
+        },
+        {
+          "level": 2,
+          "base": 12568,
+          "stripe": 212
+        }
+      ],
+      "seed1": {
+        "cars": 14,
+        "stripes": 7
+      }
+    }
+  },
+  "overview": {
+    "note": "固定首批 seed=1，全车入镜时按场景几何及透明双面材质复算的每帧提交量。对应 92 米全精度和 92 米自动两条实测。",
+    "nonVehicleTriangles": {
+      "intersection": 39682,
+      "signals": 28768,
+      "contactShadows": 200
+    },
+    "levels": [
+      {
+        "level": 0,
+        "vehicles": 25426736,
+        "stripes": 35632,
+        "extraPass": 263600,
+        "submitted": 25794618,
+        "vehicleCalls": 225
+      },
+      {
+        "level": 2,
+        "vehicles": 1552724,
+        "stripes": 5824,
+        "extraPass": 17872,
+        "submitted": 1645070,
+        "vehicleCalls": 177
+      }
+    ]
+  }
+}
