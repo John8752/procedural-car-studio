@@ -258,6 +258,7 @@ code,pre{font:14px/1.65 Consolas,monospace}code{background:#e4e9e7;padding:2px 5
 <li><strong>减少额外渲染。</strong> <a href="../src/intersection.js">路口</a>用着色器画路面标线，车辆共享接触阴影平面。<a href="../src/signals.js">信号灯</a>把灯架、灯面与辉光合为三批。车漆复用程序生成的环境反射，路口省去展厅暗棚的镜像渲染。暂停后按需刷新，四组在稳定后各观察约 1.10 至 1.11 秒，每组记录到 0 次 WebGL 绘制。移动镜头仍会刷新。</li>
 <li><strong>单文件离线运行。</strong> <a href="../src/pack.js">位流</a>共 379 字节，包含七款预设 63 字节、37 色调色板 112 字节和轮组轮廓 204 字节。车身函数和着色器另计。<a href="../build.mjs">构建脚本</a>将 860,291 字节的精简脚本用 gzip 压到 246,661 字节，再编码成 328,884 字节的 Base64 文本。加上内嵌字体、样式、许可等，本轮整个 HTML 为 <strong>366,751 字节</strong>。运行时生成的网格和反射纹理仍占用内存与显存。</li>
 </ol>
+<p><strong>运行时的车辆网格。</strong> <a href="../tests/geometry.mjs">几何统计脚本</a>按底层缓冲区去重，统计七款车三档网格的顶点属性和索引，共 70,455,472 字节（约 67.2 MiB）。100 辆车共享这些数据。该数值不含实例变换、材质、纹理、路口环境和 GPU 副本，不能用来推算峰值内存或显存。</p>
 <h2>复现与下一轮判断</h2>
 <p>在项目根目录使用 Node.js 22、npm 和已安装的 Chrome。首次安装依赖需要访问包源或已有缓存，浏览器测试离线执行。</p>
 <pre><code class="language-sh">npm ci
@@ -267,7 +268,7 @@ npm run test:performance
 node tests/geometry.mjs
 </code></pre>
 <p>两个浏览器命令都会重新构建页面。<a href="../tests/lod.mjs">LOD 检查</a>暂停车流，在 180、45、6、180 米往返，确认三档总数、近处增面和恢复通车。<a href="../tests/performance.mjs">性能测试</a>另跑上表四组，输出到 <code>output/playwright/performance.json</code>，会覆盖上次记录。需要整卡数据时先在 PowerShell 执行 <code>$env:LOT_GPU='nvidia'</code>，并确认 <code>nvidia-smi</code> 的 0 号设备对应渲染显卡。网页按钮默认运行 60 秒，脚本使用独立的 28 秒采样窗。</p>
-<p><a href="../tests/geometry.mjs">几何统计脚本</a>从当前源码生成每款车三档的基础面数和拉花增量，读取已构建网页的字节数及哈希。全景统计只含车辆，核对整帧需要再加上表的 68,650 个环境三角形。脚本输出到终端，不覆盖已归档结果。</p>
+<p><a href="../tests/geometry.mjs">几何统计脚本</a>从当前源码生成每款车三档的基础面数和拉花增量，输出共享网格字节数 <code>vehicleMeshBytes</code>，并读取已构建网页的字节数及哈希。全景统计只含车辆，核对整帧需要再加上表的 68,650 个环境三角形。脚本输出到终端，不覆盖已归档结果。</p>
 <p><a href="data/current.json">本轮 JSON</a>和<a href="data/baseline.json">历史 JSON</a>保留原始统计，去掉本机路径、测前界面文本和逐批明细，另列单车几何及全景复算。历史文件中的 HTML 哈希取自改车前的归档时刻，原测试没有在采样时记录页面哈希。上述命令测的是当前代码。</p>
 <p>尚未测量手机、集成显卡、首次生成耗时、峰值显存和 CPU 各阶段耗时。下一轮建议每次只改一项，保持设备、分辨率和首批车流一致，交替测试 92 米自动和全精度至少三轮，分别记录中位数、P95 和时钟频率，再看 42 米和 6 米。若远景三角形上涨，先查新增零件是否绕过低档简化。若三角形稳定而调用上涨，查新增材质和分批。若两者稳定而 GPU P95 上涨，再对照显卡频率、透明层和像素开销。最后用近远截图复核轮拱、灯具、轮辐和车漆高光，避免以损失车型辨识度换取面数下降。</p>
 <footer><a href="#top">返回顶部 ↑</a>　<a href="OPTIMIZATION.md">Markdown 源文档</a></footer></main></body></html>

@@ -13,6 +13,8 @@ const page = await readFile('index.html');
 const base64 = page.toString().match(/const bytes=Uint8Array\.from\(atob\("([^"]+)"/)[1];
 const gzip = Buffer.from(base64, 'base64');
 const batch = createBatch(1);
+// Count backing buffers once across all cached vehicle models, excluding instance data.
+const meshBuffers = new WeakSet();
 const report = {
   index: {
     file: 'index.html',
@@ -24,6 +26,7 @@ const report = {
     fontBytes: (await readFile('src/display.woff2')).length,
     packedRecipeBytes: pack().length,
   },
+  vehicleMeshBytes: 0,
   models: {},
   overview: { levels: [0, 1, 2].map((level) => ({
     level, vehicles: 0, stripes: 0, extraPass: 0, vehicleCalls: 0,
@@ -40,6 +43,12 @@ for (const [type, { name }] of Object.entries(models)) {
     let base = 0, stripe = 0;
     try {
       for (const { name, geometry: g, material: m } of model.children) {
+        for (const attribute of [...Object.values(g.attributes), g.index]) {
+          const buffer = attribute?.array.buffer;
+          if (!buffer || meshBuffers.has(buffer)) continue;
+          meshBuffers.add(buffer);
+          report.vehicleMeshBytes += buffer.byteLength;
+        }
         const count = (g.index?.count ?? g.attributes.position.count) / 3;
         const optional = name === 'Stripe';
         const instances = optional ? stripes : cars;
